@@ -18,9 +18,14 @@ RUN apt-get update \
       && curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg \
       && chmod a+r /etc/apt/keyrings/docker.gpg \
       && . /etc/os-release \
-      && echo "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $VERSION_CODENAME stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null \
-      && apt-get update \
-      && apt-get install -y docker.io docker-buildx-plugin
+      && echo "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $VERSION_CODENAME stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null 
+
+# Server build requires recent version of CMake (FetchContent required)
+RUN apt update \
+      && apt install -y gpg wget \
+      && wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - |          tee /usr/share/keyrings/kitware-archive-keyring.gpg >/dev/null \
+      && . /etc/os-release \
+      && echo "deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ $UBUNTU_CODENAME main" | tee /etc/apt/sources.list.d/kitware.list >/dev/null 
 
 # libcurl4-openSSL-dev is needed for GCS
 # python3-dev is needed by Torchvision
@@ -33,6 +38,8 @@ RUN apt-get update \
           autoconf \
           automake \
           build-essential \
+          cmake \
+          cmake-data \
           git \
           gperf \
           libre2-dev \
@@ -60,18 +67,11 @@ RUN apt-get update \
 RUN pip3 install --upgrade pip \
       && pip3 install --upgrade wheel setuptools docker
 
-# Server build requires recent version of CMake (FetchContent required)
-RUN apt update \
-      && apt install -y gpg wget \
-      && wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - |          tee /usr/share/keyrings/kitware-archive-keyring.gpg >/dev/null \
-      && . /etc/os-release \
-      && echo "deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ $UBUNTU_CODENAME main" | tee /etc/apt/sources.list.d/kitware.list >/dev/null \
-      && apt-get update \
-      && apt-get install -y --no-install-recommends cmake cmake-data
+
 
 # Install boost version >= 1.78 for boost::span
 # Current libboost-dev apt packages are < 1.78, so install from tar.gz
-RUN curl -O /tmp/boost.tar.gz https://boostorg.jfrog.io/artifactory/main/release/1.80.0/source/boost_1_80_0.tar.gz \
+RUN curl -sS -O /tmp/boost.tar.gz https://boostorg.jfrog.io/artifactory/main/release/1.80.0/source/boost_1_80_0.tar.gz \
       && (cd /tmp && tar xzf boost.tar.gz) \
       && mv /tmp/boost_1_80_0/boost /usr/include/boost
 
