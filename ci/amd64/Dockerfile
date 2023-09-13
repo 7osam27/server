@@ -1,7 +1,7 @@
 
-ARG TRITON_VERSION=2.39.0dev
-ARG TRITON_CONTAINER_VERSION=23.10dev
-ARG BASE_IMAGE=ubuntu:22.04
+ARG TRITON_VERSION 
+ARG TRITON_CONTAINER_VERSION
+ARG BASE_IMAGE
 
 FROM ${BASE_IMAGE} as base
 
@@ -71,7 +71,7 @@ RUN apt update \
 
 # Install boost version >= 1.78 for boost::span
 # Current libboost-dev apt packages are < 1.78, so install from tar.gz
-RUN wget -O /tmp/boost.tar.gz https://boostorg.jfrog.io/artifactory/main/release/1.80.0/source/boost_1_80_0.tar.gz \
+RUN curl -O /tmp/boost.tar.gz https://boostorg.jfrog.io/artifactory/main/release/1.80.0/source/boost_1_80_0.tar.gz \
       && (cd /tmp && tar xzf boost.tar.gz) \
       && mv /tmp/boost_1_80_0/boost /usr/include/boost
 
