@@ -71,7 +71,9 @@ RUN pip3 install --upgrade pip \
 
 # Install boost version >= 1.78 for boost::span
 # Current libboost-dev apt packages are < 1.78, so install from tar.gz
-RUN curl -sL https://boostorg.jfrog.io/artifactory/main/release/1.80.0/source/boost_1_80_0.tar.gz | tar -xJC /tmp \
+
+RUN curl -SL https://boostorg.jfrog.io/artifactory/main/release/1.80.0/source/boost_1_80_0.tar.gz -o /tmp/boost.tar.gz \
+      && (cd /tmp && tar xzf boost.tar.gz) \
       && mv /tmp/boost_1_80_0/boost /usr/include/boost
 
 ENV TRITON_SERVER_VERSION ${TRITON_VERSION}
