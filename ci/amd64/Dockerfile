@@ -11,29 +11,31 @@ ARG TRITON_CONTAINER_VERSION
 # Ensure apt-get won't prompt for selecting options
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Install docker docker buildx
-RUN apt-get update \
-      && apt-get install -y ca-certificates curl gnupg \
+# Install docker and cmake sourcelist and key
+RUN apt-get update -qq \
+      && apt-get install -qq -y \
+            ca-certificates curl gnupg gpg wget \
       && install -m 0755 -d /etc/apt/keyrings \
+      # Docker
       && curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg \
       && chmod a+r /etc/apt/keyrings/docker.gpg \
       && . /etc/os-release \
-      && echo "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $VERSION_CODENAME stable" | tee /etc/apt/sources.list.d/docker.list > /dev/null 
-
-# Server build requires recent version of CMake (FetchContent required)
-RUN apt update \
-      && apt install -y gpg wget \
-      && wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - |          tee /usr/share/keyrings/kitware-archive-keyring.gpg >/dev/null \
-      && . /etc/os-release \
-      && echo "deb [signed-by=/usr/share/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ $UBUNTU_CODENAME main" | tee /etc/apt/sources.list.d/kitware.list >/dev/null 
+      && echo "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $VERSION_CODENAME stable" \
+      | tee /etc/apt/sources.list.d/docker.list > /dev/null \
+      # CMake
+      && wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null \
+      | gpg --dearmor - \
+      | tee /etc/apt/keyrings/kitware-archive-keyring.gpg >/dev/null \
+      && echo "deb [signed-by=/etc/apt/keyrings/kitware-archive-keyring.gpg] https://apt.kitware.com/ubuntu/ $UBUNTU_CODENAME main" \
+      | tee /etc/apt/sources.list.d/kitware.list >/dev/null 
 
 # libcurl4-openSSL-dev is needed for GCS
 # python3-dev is needed by Torchvision
 # python3-pip and libarchive-dev is needed by python backend
 # libxml2-dev is needed for Azure Storage
 # scons is needed for armnn_tflite backend build dep
-RUN apt-get update \
-      && apt-get install -y --no-install-recommends \
+RUN apt-get update -qq \
+      && apt-get install -qq -y --no-install-recommends \
           ca-certificates \
           autoconf \
           automake \
