@@ -71,8 +71,7 @@ RUN pip3 install --upgrade pip \
 
 # Install boost version >= 1.78 for boost::span
 # Current libboost-dev apt packages are < 1.78, so install from tar.gz
-RUN curl -sS -O /tmp/boost.tar.gz https://boostorg.jfrog.io/artifactory/main/release/1.80.0/source/boost_1_80_0.tar.gz \
-      && (cd /tmp && tar xzf boost.tar.gz) \
+RUN curl -sL https://boostorg.jfrog.io/artifactory/main/release/1.80.0/source/boost_1_80_0.tar.gz | tar -xJC /tmp \
       && mv /tmp/boost_1_80_0/boost /usr/include/boost
 
 ENV TRITON_SERVER_VERSION ${TRITON_VERSION}
@@ -83,7 +82,7 @@ RUN rm -fr *
 COPY . .
 ENTRYPOINT []
 
-RUN mkdir -p /opt/
+WORKDIR /opt/
 RUN wget "https://repo.anaconda.com/miniconda/Miniconda3-py310_23.1.0-1-Linux-x86_64.sh" -O miniconda.sh -q \
       && echo "32d73e1bc33fda089d7cd9ef4c1be542616bd8e437d1f77afeeaf7afdb019787" "miniconda.sh" > shasum \
       && sha256sum -c ./shasum \
