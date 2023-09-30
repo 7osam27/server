@@ -24,6 +24,8 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
+import json
+import threading
 import time
 
 import triton_python_backend_utils as pb_utils
@@ -32,9 +34,15 @@ import triton_python_backend_utils as pb_utils
 class TritonPythonModel:
     def initialize(self, args):
         self._logger = pb_utils.Logger
+        self._model_config = json.loads(args["model_config"])
+        self._using_decoupled = pb_utils.using_decoupled_model_transaction_policy(
+            self._model_config
+        )
 
     def execute(self, requests):
         responses = []
+        if self._using_decoupled:
+            response_senders = []
         for request in requests:
             error = pb_utils.TritonError(message="not cancelled")
             delay_tensor = pb_utils.get_input_tensor_by_name(
@@ -61,4 +69,26 @@ class TritonPythonModel:
                     + " s"
                 )
             responses.append(pb_utils.InferenceResponse(error=error))
+            if self._using_decoupled:
+                response_senders.append(request.get_response_sender())
+        if self._using_decoupled:
+            return self._response_decoupled(response_senders, responses)
         return responses
+
+    def _response_decoupled(self, response_senders, responses):
+        def response_thread(response_senders, responses):
+            time.sleep(2)  # respond after parent thread ends
+            for i in range(len(responses)):
+                response, response_sender = responses[i], response_senders[i]
+                response_sender.send(response)
+                response_sender.send(
+                    flags=pb_utils.TRITONSERVER_RESPONSE_COMPLETE_FINAL
+                )
+
+        thread = threading.Thread(
+            target=response_thread, args=(response_senders, responses)
+        )
+        thread.daemon = True
+        thread.start()
+
+        return None
