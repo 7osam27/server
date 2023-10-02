@@ -89,10 +89,13 @@ for BACKEND in $BACKENDS; do
     fi
 done
 
+cp -r $DATADIR/qa_variable_sequence_initial_state_implicit_model_repository/onnx_sequence_float32/ models/
+sed -i 's/dims: 1/dims: 5/g' models/onnx_sequence_float32/config.pbtxt
+
 CLIENT_LOG=`pwd`/client.log
 SERVER_ARGS="--backend-directory=${BACKEND_DIR} --model-repository=${MODELDIR}"
 IMPLICIT_STATE_CLIENT='implicit_state.py'
-EXPECTED_TEST_NUM=5
+EXPECTED_TEST_NUM=6
 rm -rf $CLIENT_LOG
 
 run_server
