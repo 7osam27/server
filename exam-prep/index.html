@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel & PowerPoint Exam Prep</title>
+<meta name="claude:search" content="A click-by-click study guide for an Excel and PowerPoint practical exam. It walks through a market shop sales worksheet (formatting, formulas, AutoSum, pie chart) and a three-slide presentation (themes, SmartArt, animation, WordArt, footer, notes). Each step shows a drawn app screen with the button to press ringed in blue, plus a tickable checklist before submitting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study guide: calm, exact, encouraging
+   IDEA a lab workbook: every step shows the app screen with the button ringed and numbered
+   PICTURE the finished Market Sales sheet, live: click any cell to see its formula and the sum
+   COLOUR white ground, Excel green field, PowerPoint orange-red field, blue rings for "click here"
+   TYPE Outfit 600 headings + Inter text
+   LAYOUT green band: title, then the live sheet full width; steps = text left, screen right; one column under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1411);--ink:light-dark(#14201a,#e6eee8);--mut:light-dark(#55665d,#9fb2a7);--line:light-dark(#dce5df,#27342d);--panel:light-dark(#f1f6f2,#16201b);--warn:light-dark(#fff3df,#2b2213);--xl:light-dark(#1d6f42,#15573a);--pp:light-dark(#c43e1c,#9e3116);--hi:#0a6cff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(34px,5vw,50px);margin:0 0 12px}
+h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 8px}
+h3{font-size:23px;margin:0 0 12px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--xl);color:#fff}
+.hero p.lead{font-size:18px;max-width:62ch;margin:0 0 22px;color:#e4f3ea}
+.hero .why{margin-top:14px;background:rgba(0,0,0,.22);border-radius:10px;padding:12px 16px;font-size:17px;min-height:52px}
+.hero .why b{color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;color:#e4f3ea;font-size:15px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.nav a{flex:none;text-decoration:none;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:15px;font-weight:500}
+.nav a:hover,.nav a:focus-visible{border-color:var(--ink)}
+.nav .nx{border-color:transparent;background:var(--xl);color:#fff}
+.nav .np{border-color:transparent;background:var(--pp);color:#fff}
+.sechead{color:#fff}
+.sechead p{margin:0;max-width:70ch;font-size:17px;opacity:.92}
+.sx{background:var(--xl)}.sp{background:var(--pp)}
+.part{font:600 15px Inter,sans-serif;margin:34px 0 0;color:var(--mut)}
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);padding-block:30px;border-top:1px solid var(--line);align-items:start}
+.step:first-of-type{border-top:0}
+.step ol{margin:0;padding-left:1.35em}
+.step li{margin:7px 0}
+.ui{font-weight:600}
+.n{display:inline-block;width:21px;height:21px;border-radius:50%;background:var(--hi);color:#fff;font:700 13px/21px Inter,sans-serif;text-align:center;font-style:normal;vertical-align:1px}
+code{font:500 15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+kbd{font:600 13px Inter,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--bg);color:var(--ink);white-space:nowrap}
+.chk,.trap{margin-top:14px;padding:11px 14px;border-radius:9px;font-size:15px}
+.chk{background:var(--panel)}
+.trap{background:var(--warn)}
+.chk b,.trap b{display:block;margin-bottom:2px}
+.math{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* app mock-ups */
+.win{--app:#1d6f42;background:#fff;color:#1f1f1f;border-radius:10px;overflow:hidden;border:1px solid #c6d0ca;box-shadow:0 10px 28px rgba(0,0,0,.16);font:13px/1.3 Inter,system-ui,sans-serif}
+.ppw{--app:#c43e1c}
+.tb{background:var(--app);color:#fff;padding:7px 12px;font-weight:600}
+.tabs{display:flex;padding:0 6px;background:#f3f3f3;border-bottom:1px solid #dcdcdc;overflow-x:auto;white-space:nowrap}
+.tabs span{flex:none;padding:7px 9px}
+.tabs .on{font-weight:600;box-shadow:inset 0 -3px 0 var(--app)}
+.tabs .cx{color:var(--app);font-weight:600}
+.rib{display:flex;overflow-x:auto;background:#fafafa;border-bottom:1px solid #dcdcdc;padding:12px 4px 6px}
+.grp{flex:none;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:0 10px;border-right:1px solid #e3e3e3;max-width:300px}
+.bs{display:flex;flex-wrap:wrap;gap:6px}
+.b{position:relative;padding:4px 8px;border:1px solid #e3e3e3;border-radius:4px;background:#fff;white-space:nowrap}
+.b.hi,.x{outline:2.5px solid var(--hi);outline-offset:1px;background:#eaf2ff!important;position:relative}
+.bd{position:absolute;top:-10px;right:-10px;width:20px;height:20px;border-radius:50%;background:var(--hi);color:#fff;font:700 13px/20px Inter,sans-serif;text-align:center;font-style:normal;z-index:4;box-shadow:0 0 0 2px #fff}
+.gl{color:#6a6a6a;text-align:center}
+.fxb{display:flex;align-items:center;gap:8px;padding:5px 8px;border-bottom:1px solid #dcdcdc}
+.nb{flex:none;width:66px;border:1px solid #c8c8c8;padding:2px 6px;background:#fff}
+.fxl{flex:none;color:#7a7a7a;font-style:italic;font-weight:600}
+.fxv{flex:1;border:1px solid #c8c8c8;padding:2px 6px;min-height:21px;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden}
+.body{position:relative;overflow-x:auto;background:#fff}
+table.g{border-collapse:collapse;table-layout:fixed;font-size:13px}
+.g th{background:#efefef;color:#4a4a4a;font-weight:500;border:1px solid #d3d3d3;height:22px;position:relative;text-align:center}
+.g th.cs{background:#cfe6d8;color:#0b4d2a;font-weight:700}
+.g th.hr{border-right:4px double #8a8a8a}
+.g th .bd{top:-3px;right:-11px}
+.g td{border:1px solid #e3e3e3;height:24px;padding:0 5px;white-space:nowrap;overflow:hidden;position:relative}
+.g td.r{text-align:right}
+.g td.ov{overflow:visible;z-index:1}
+.g.f1 td{font-family:"Times New Roman",Times,serif;font-size:14.5px;text-align:center}
+.g .h2{white-space:normal;line-height:1.1;height:36px;font-size:12.5px}
+.g.f1 .h2{font-size:13px}
+.g .hd{background:#e2efda;font-weight:700}
+.g .tt{background:#ddebf7;color:#1f3864;font-weight:700;font-size:21px!important;height:40px}
+.g.bdr td.in{border-color:#3a3a3a}
+.g.bdr td.eL{border-left:2.5px solid #111}.g.bdr td.eR{border-right:2.5px solid #111}.g.bdr td.eT{border-top:2.5px solid #111}.g.bdr td.eB{border-bottom:2.5px solid #111}
+.g td.sel{background:#dcefe3}
+.g td.ac{outline:2px solid #107c41;outline-offset:-2px}
+.g td.ants{outline:2px dashed #107c41;outline-offset:-2px}
+.g td.rb{box-shadow:inset 0 0 0 2px #2f6fde;background:#eef3fd}.g td.rr{box-shadow:inset 0 0 0 2px #d93b3b;background:#fdf0f0}.g td.rp{box-shadow:inset 0 0 0 2px #8b46b0;background:#f6effa}
+.g td.fh{overflow:visible}
+.g td.fh::after{content:"";position:absolute;right:-4px;bottom:-4px;width:7px;height:7px;background:#107c41;border:1px solid #fff;z-index:2}
+.g td[data-ref]{cursor:pointer}
+.g td[data-ref]:focus-visible{outline:3px solid var(--hi);outline-offset:-3px}
+.aed{display:flex;justify-content:space-between;gap:6px}
+.q{color:#b0b0b0}
+.sb{display:flex;align-items:center;gap:6px;padding:4px 8px;background:#f3f3f3;border-top:1px solid #dcdcdc}
+.st{position:relative;padding:3px 12px;background:#fff;border-bottom:3px solid #107c41;color:#107c41;font-weight:600}
+.st.ed{outline:2px solid #107c41;outline-offset:-2px;color:#1f1f1f}
+.st.ed::after{content:"|";color:#107c41;margin-left:1px}
+.pop{position:absolute;top:6px;z-index:5;background:#fff;border:1px solid #b9b9b9;box-shadow:0 8px 20px rgba(0,0,0,.22);min-width:200px;padding:4px 0;color:#1f1f1f}
+.pop>div{padding:5px 14px;white-space:nowrap;position:relative}
+.pop .ph{font-weight:600;background:#f0f0f0;color:#444;margin-top:2px}
+.pop .x{outline-offset:-3px}
+.pop .x .bd{right:6px;top:3px}
+.dim{position:absolute;inset:0;background:rgba(30,30,30,.2);display:grid;place-items:center;padding:10px;z-index:6}
+.dlg{background:#fff;border:1px solid #8f8f8f;box-shadow:0 12px 32px rgba(0,0,0,.3);width:min(460px,100%);color:#1f1f1f}
+.dlg h5{margin:0;padding:6px 10px;background:#f3f3f3;border-bottom:1px solid #ddd;font:600 13px Inter,sans-serif}
+.dt{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid #ccc}
+.dt span{padding:4px 10px;border:1px solid transparent;border-bottom:0}
+.dt .on{border-color:#ccc;background:#fff;margin-bottom:-1px;font-weight:600}
+.dbody{padding:10px 12px;display:grid;gap:7px}
+.dbtn{display:flex;justify-content:flex-end;gap:8px;padding:8px 12px;border-top:1px solid #eee}
+.bt{position:relative;border:1px solid #aaa;border-radius:3px;padding:4px 12px;background:#fdfdfd}
+.op{display:flex;align-items:center;gap:7px;position:relative;padding:2px 4px;width:fit-content}
+.op .bd{right:-24px;top:1px}
+.rd,.cb{display:inline-block;width:13px;height:13px;border:1.5px solid #666;flex:none}
+.rd{border-radius:50%}.rd.on{background:radial-gradient(circle,#1f1f1f 40%,#fff 45%)}
+.cb.on{background:#c43e1c;border-color:#c43e1c;box-shadow:inset 0 0 0 2px #fff}
+.fld{position:relative;display:inline-block;border:1px solid #9a9a9a;padding:2px 8px;background:#fff;min-width:60px}
+.ind{margin-left:22px}
+.lbl{font-weight:600;color:#444}
+.lst{border:1px solid #b5b5b5;padding:2px 0;display:grid}
+.lst span{padding:2px 8px;position:relative}
+.lst .on{background:#cfe0f7}
+.fc{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px}
+.rowx{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ppb{position:relative;display:flex;flex-wrap:wrap;gap:10px;padding:10px;background:#e7e7e7}
+.ths{flex:none;width:78px;display:flex;flex-direction:column;gap:8px}
+.tn{display:flex;gap:4px;align-items:flex-start;color:#555;position:relative}
+.tn i{font-style:normal;width:12px;text-align:right;line-height:1.1}
+.tn i.star{position:absolute;left:0;top:16px;width:14px;color:#555}
+.tn svg{width:60px;display:block;border:1px solid #b8b8b8;background:#fff}
+.tn.on svg{outline:2.5px solid #c43e1c}
+.cv{flex:1 1 300px;display:flex;flex-direction:column;gap:8px}
+.sl{position:relative}
+.sl svg{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.nt{position:relative;background:#fff;border:1px solid #c9c9c9;padding:7px 10px;min-height:34px}
+.nt .ph{color:#8a8a8a}
+.pane{flex:1 1 200px;max-width:250px;background:#fff;border:1px solid #c9c9c9;padding:8px 12px;display:grid;gap:7px;align-content:start}
+.pane h6{margin:0 0 2px;font:600 14px Inter,sans-serif}
+.sbp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:4px 10px;background:#f3f3f3;border-top:1px solid #dcdcdc;color:#555}
+.sbp span{position:relative}
+.sw{display:inline-block;width:12px;height:12px;vertical-align:-2px;border:1px solid #888}
+.tiles{display:grid;grid-template-columns:repeat(5,30px);gap:6px;padding:8px 10px}
+.tiles span{position:relative;height:30px;display:grid;place-items:center;font:800 20px Arial,sans-serif;border:1px solid #e3e3e3}
+.chart{padding:8px 0 10px 34px}
+.chart svg{width:min(420px,100%);display:block;border:1px solid #d8d8d8}
+.mock{min-width:0}
+/* lower sections */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+@media(max-width:900px){.step,.cols{grid-template-columns:minmax(0,1fr)}}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.cl label{display:flex;gap:12px;align-items:flex-start;padding:9px 8px;border-radius:8px;cursor:pointer;min-height:44px}
+.cl label:hover{background:var(--panel)}
+.cl input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--xl)}
+.cl.ppl input{accent-color:var(--pp)}
+.cl input:checked+span{color:var(--mut);text-decoration:line-through}
+.count{font-weight:600;color:var(--mut);font-size:15px}
+button.reset{font:500 15px Inter,sans-serif;padding:10px 16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.reset:focus-visible{outline:3px solid var(--hi)}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;padding:0;margin:0;list-style:none}
+.traps li{background:var(--warn);border-radius:10px;padding:14px 16px}
+.traps b{display:block;margin-bottom:3px}
+.scroll{overflow-x:auto}
+table.k{border-collapse:collapse;width:100%;font-size:15px}
+.k th,.k td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.k th{font-weight:600;color:var(--mut)}
+.k td:first-child{white-space:nowrap}
+footer{color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:600px){h3{font-size:21px}.hero p.lead{font-size:17px}.k th,.k td{padding:7px 4px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.hero .why{transition:background .25s}.hero .why.flash{background:rgba(0,0,0,.36)}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>Excel and PowerPoint, click by click</h1>
+    <p class="lead">Both practice tasks, done step by step on drawn copies of the real Excel and PowerPoint screens. Below is the finished Market Sales sheet: click any cell to see the formula behind it and the sum it does.</p>
+    <div class="legend"><span><i class="n">1</i> blue ring and number = what to click, in that order</span><span><kbd>Ctrl</kbd> keys are for Windows; on a Mac use <kbd>Cmd</kbd></span></div>
+    <div id="hero" class="mock"></div>
+    <div class="why" id="why" aria-live="polite"></div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <a class="nx" href="#ex-data">Excel: data</a><a class="nx" href="#ex-font">Formatting</a><a class="nx" href="#ex-f1">Formulas</a><a class="nx" href="#ex-name">Final touches</a>
+  <a class="np" href="#pp-s1">PowerPoint: slide 1</a><a class="np" href="#pp-s2">Slide 2</a><a class="np" href="#pp-wa">Slide 3</a><a class="np" href="#pp-foot">Footer and notes</a>
+  <a href="#check">Checklist</a><a href="#traps">Traps</a><a href="#keys">Shortcuts</a>
+</nav>
+
+<section class="band sechead sx" id="excel">
+  <div class="wrap">
+    <h2>Excel: Market Shop Sales Report</h2>
+    <p>Column A holds the product names, B to H the numbers, G is VAT % (hidden at the end). Rows 3 to 7 are the five fruits, row 8 stays empty, rows 9 to 11 are Total, Maximum and Average, row 12 is the lowest price.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <p class="part">Step 1 · Enter the data</p>
+  <article class="step" id="ex-data">
+    <div>
+      <h3>Paste the table into A1</h3>
+      <ol>
+        <li>On Moodle, drag from <span class="ui">Market Shop Sales Report</span> down to the last row of the table, then <kbd>Ctrl</kbd>+<kbd>C</kbd>.</li>
+        <li>Open a blank workbook, click cell <b>A1</b>, press <kbd>Ctrl</kbd>+<kbd>V</kbd>.</li>
+        <li>A small <span class="ui">Paste Options</span> button appears <i class="n">1</i>. Choose <span class="ui">Match Destination Formatting</span> <i class="n">2</i> so the website's colours and fonts stay behind.</li>
+      </ol>
+      <div class="chk"><b>Check</b><span class="ui">Product Name</span> is in A2, <span class="ui">Apples</span> in A3, <span class="ui">Final Price</span> in H2, and the 5% values sit in column D. If everything is one column off, press <kbd>Ctrl</kbd>+<kbd>Z</kbd>, click A1 and paste again.</div>
+    </div>
+    <div class="mock" data-m="e1"></div>
+  </article>
+
+  <p class="part">Step 2 · Apply formatting</p>
+  <article class="step" id="ex-font">
+    <div>
+      <h3>Times New Roman and centre, for everything</h3>
+      <ol>
+        <li>Click A1, hold <kbd>Shift</kbd>, click H12. The whole table is selected.</li>
+        <li><span class="ui">Home › Font box</span> <i class="n">1</i>: type <b>Times New Roman</b>, press <kbd>Enter</kbd>.</li>
+        <li><span class="ui">Home › Alignment › Center</span> <i class="n">2</i>.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="e2"></div>
+  </article>
+
+  <article class="step" id="ex-title">
+    <div>
+      <h3>Main title: merge, fill, bold, bigger</h3>
+      <ol>
+        <li>Select <b>A1:H1</b> only, the width of the table and no further.</li>
+        <li><span class="ui">Merge &amp; Center</span> <i class="n">1</i>.</li>
+        <li><span class="ui">Fill Color ▾</span> <i class="n">2</i>: pick a light colour.</li>
+        <li><span class="ui">Bold</span> <i class="n">3</i> and <span class="ui">Font Size</span> <i class="n">4</i>: 18 or 20.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="e3"></div>
+  </article>
+
+  <article class="step" id="ex-head">
+    <div>
+      <h3>Column headers in row 2</h3>
+      <ol>
+        <li>Select <b>A2:H2</b>.</li>
+        <li><span class="ui">Fill Color</span> <i class="n">1</i> (a different light colour), <span class="ui">Bold</span> <i class="n">2</i>, <span class="ui">Center</span> <i class="n">3</i>.</li>
+        <li>Optional: <span class="ui">Wrap Text</span> <i class="n">4</i> puts long headers such as Discount Amount on two lines.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="e4"></div>
+  </article>
+
+  <article class="step" id="ex-border">
+    <div>
+      <h3>Borders around the entire table</h3>
+      <ol>
+        <li>Select <b>A1:H12</b>.</li>
+        <li><span class="ui">Borders ▾</span> <i class="n">1</i> › <span class="ui">All Borders</span> <i class="n">2</i>: a line around every cell.</li>
+        <li><span class="ui">Borders ▾</span> again › <span class="ui">Thick Outside Borders</span> <i class="n">3</i>: the heavy frame you see in the model answer. Some versions call it <span class="ui">Thick Box Border</span>.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="e5"></div>
+  </article>
+
+  <article class="step" id="ex-aed">
+    <div>
+      <h3>Accounting (AED) with no decimals</h3>
+      <ol>
+        <li>Select <b>B3:B12</b> (Unit Price), hold <kbd>Ctrl</kbd> and select <b>H3:H11</b> (Final Price). The model answer also formats E and F; adding them does no harm.</li>
+        <li>Press <kbd>Ctrl</kbd>+<kbd>1</kbd>, or click the small arrow at the bottom-right of the Number group <i class="n">1</i>.</li>
+        <li><span class="ui">Number</span> tab › <span class="ui">Accounting</span> <i class="n">2</i> › <span class="ui">Decimal places: 0</span> <i class="n">3</i> › <span class="ui">Symbol: AED</span> <i class="n">4</i> › <span class="ui">OK</span>. With the Symbol list open, type <kbd>A</kbd> to jump near AED.</li>
+      </ol>
+      <div class="chk"><b>Check</b>Cells read <span class="math">AED&nbsp;&nbsp;&nbsp;8</span>: AED on the left edge, the number on the right. Formats can be applied before the formulas exist; the results take the format when they arrive.</div>
+    </div>
+    <div class="mock" data-m="e6"></div>
+  </article>
+
+  <p class="part">Step 3 · Use formulas</p>
+  <article class="step" id="ex-f1">
+    <div>
+      <h3>Discount Amount in E3</h3>
+      <ol>
+        <li>Click <b>E3</b> and type <code>=B3*C3*D3</code>. Faster and safer: type <code>=</code>, click B3, type <code>*</code>, click C3, type <code>*</code>, click D3.</li>
+        <li>Press <kbd>Enter</kbd>.</li>
+      </ol>
+      <div class="chk"><b>Apples</b><span class="math">8 × 120 × 5% = 48</span>. Excel colours each cell the formula uses, so you can see it picked the right ones.</div>
+      <div class="trap"><b>Use cell names, not numbers</b><code>=8*120*0.05</code> gives the same 48 but loses marks: it won't update if a price changes, and it can't be filled down.</div>
+    </div>
+    <div class="mock" data-m="e7"></div>
+  </article>
+
+  <article class="step" id="ex-fill">
+    <div>
+      <h3>Copy it down with the fill handle</h3>
+      <ol>
+        <li>Click E3. Point at the small green square on its bottom-right corner until the pointer becomes a thin black <b>+</b>.</li>
+        <li>Double-click it, or drag it down to E7.</li>
+      </ol>
+      <div class="chk"><b>What Excel did</b>It changed the row numbers for you: E4 is now <code>=B4*C4*D4</code>, E5 is <code>=B5*C5*D5</code>, and so on.</div>
+    </div>
+    <div class="mock" data-m="e8"></div>
+  </article>
+
+  <article class="step" id="ex-f2">
+    <div>
+      <h3>Total Sales and Final Price</h3>
+      <ol>
+        <li><b>F3</b>: <code>=(B3*C3)-E3</code> <span class="math">→ (8 × 120) − 48 = 912</span></li>
+        <li><b>H3</b>: <code>=F3+(F3*G3)</code> <span class="math">→ 912 + (912 × 5%) = 957.6</span>, shown as AED 958 because of 0 decimals.</li>
+        <li>Fill F3 down to F7, then H3 down to H7.</li>
+      </ol>
+      <div class="chk"><b>Check</b>H3 to H7 read 958, 580, 567, 937, 888.</div>
+    </div>
+    <div class="mock" data-m="e9"></div>
+  </article>
+
+  <article class="step" id="ex-sum">
+    <div>
+      <h3>Total, Maximum and Average with AutoSum</h3>
+      <ol>
+        <li>Click <b>B9</b> › <span class="ui">Home › Σ AutoSum</span> <i class="n">1</i> (or <kbd>Alt</kbd>+<kbd>=</kbd>). A moving dashed box shows the range Excel guessed.</li>
+        <li>Look at the box. It must be <b>B3:B7</b>. If it isn't, drag over B3:B7 yourself, then <kbd>Enter</kbd> → 45.</li>
+        <li>Click <b>B10</b> › the arrow next to AutoSum <i class="n">2</i> › <span class="ui">Max</span> <i class="n">3</i> › drag over B3:B7 › <kbd>Enter</kbd> → 15.</li>
+        <li>Click <b>B11</b> › AutoSum arrow › <span class="ui">Average</span> › B3:B7 › <kbd>Enter</kbd> → 9.</li>
+        <li>Select B9:B11 and drag the fill handle right to column H. All three rows fill across at once.</li>
+      </ol>
+      <div class="trap"><b>The trap</b>For Max and Average, Excel likes to grab the Total row above. If B10 shows 45, the range includes B9. Fix it to B3:B7.</div>
+      <div class="chk"><b>Check</b>H9 = AED 3,930, H10 = AED 958, H11 = AED 786.</div>
+    </div>
+    <div class="mock" data-m="e10"></div>
+  </article>
+
+  <article class="step" id="ex-min">
+    <div>
+      <h3>Lowest Final Price of Apples, Grapes and Mangoes</h3>
+      <ol>
+        <li>Click <b>B12</b> and type <code>=MIN(</code></li>
+        <li>Click H3, hold <kbd>Ctrl</kbd>, click H6 and H7. Excel puts the commas in.</li>
+        <li>Type <code>)</code> and press <kbd>Enter</kbd>.</li>
+      </ol>
+      <div class="chk"><b>Result</b><code>=MIN(H3,H6,H7)</code> = 888, the Mangoes price. Apples (958) and Grapes (937) are higher.</div>
+    </div>
+    <div class="mock" data-m="e11"></div>
+  </article>
+
+  <p class="part">Step 4 · Final adjustments</p>
+  <article class="step" id="ex-name">
+    <div>
+      <h3>Rename the sheet, AutoFit column A</h3>
+      <ol>
+        <li>Double-click the <span class="ui">Sheet1</span> tab at the bottom <i class="n">1</i>, type <b>Market Sales</b>, press <kbd>Enter</kbd>. Right-click › Rename does the same.</li>
+        <li>Double-click the line between the <b>A</b> and <b>B</b> column letters <i class="n">2</i>. Column A widens to fit its longest text. Same thing: <span class="ui">Home › Format ▾ › AutoFit Column Width</span> <i class="n">3</i> with a cell in column A selected.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="e12"></div>
+  </article>
+
+  <article class="step" id="ex-hide">
+    <div>
+      <h3>Hide the VAT % column</h3>
+      <ol>
+        <li>Right-click the column letter <b>G</b> <i class="n">1</i> › <span class="ui">Hide</span> <i class="n">2</i>.</li>
+      </ol>
+      <div class="chk"><b>Check</b>The letters now go F, H. Hiding deletes nothing: the Final Price formulas still read 5% from G. Do this last, once the formulas are done, so you can still click G while writing them.</div>
+    </div>
+    <div class="mock" data-m="e13"></div>
+  </article>
+
+  <article class="step" id="ex-pie">
+    <div>
+      <h3>Pie chart of Product Name and Final Price</h3>
+      <ol>
+        <li>Select <b>A2:A7</b>, hold <kbd>Ctrl</kbd>, select <b>H2:H7</b>. Stop at row 7: the Total row would become one giant slice.</li>
+        <li><span class="ui">Insert › Charts ›</span> the pie icon <i class="n">1</i> › <span class="ui">3-D Pie</span> <i class="n">2</i>. The model answer uses 3-D; plain Pie is also a pie chart.</li>
+        <li>Drag the chart by its edge to below the table; drag a corner to resize.</li>
+      </ol>
+      <div class="chk"><b>Check</b>The chart title reads Final Price and the legend lists the five fruits. The finished sheet is the live one at the top of this page.</div>
+    </div>
+    <div class="mock" data-m="e14"></div>
+  </article>
+</div></section>
+
+<section class="band sechead sp" id="ppt">
+  <div class="wrap">
+    <h2>PowerPoint: three slides</h2>
+    <p>Many tools only appear once something is selected: click a box's border (it turns solid) and the <b>Shape Format</b> tab shows up; click a SmartArt and <b>SmartArt Design</b> appears.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <p class="part">Slide 1 · Title Slide</p>
+  <article class="step" id="pp-s1">
+    <div>
+      <h3>Layout and text</h3>
+      <ol>
+        <li>A new blank presentation already starts on a Title Slide. If not: <span class="ui">Home › Layout ▾</span> <i class="n">1</i> › <span class="ui">Title Slide</span> <i class="n">2</i>.</li>
+        <li>Click <span class="ui">Click to add title</span>, type <b>Computer Skills</b>. Click the subtitle, type your section number.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="p1"></div>
+  </article>
+
+  <article class="step" id="pp-theme">
+    <div>
+      <h3>A different theme and colour</h3>
+      <ol>
+        <li><span class="ui">Design › Themes</span>: click any theme <i class="n">1</i>. The sample uses Wisp.</li>
+        <li><span class="ui">Design › Variants</span>: click a different colour version <i class="n">2</i>. For more choice: Variants ▾ › Colors.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="p2"></div>
+  </article>
+
+  <article class="step" id="pp-title">
+    <div>
+      <h3>Shape, outline colour and weight on the title</h3>
+      <ol>
+        <li>Click the title text, then click its dotted border so the whole box is selected.</li>
+        <li><span class="ui">Shape Format › Edit Shape ▾</span> <i class="n">1</i> › Change Shape › pick a shape. The sample uses Snip Diagonal Corner.</li>
+        <li><span class="ui">Shape Outline ▾</span> <i class="n">2</i> › pick a colour. Open it again › <span class="ui">Weight</span> <i class="n">3</i> › 6 pt. Dashes is optional.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="p3"></div>
+  </article>
+
+  <article class="step" id="pp-sub">
+    <div>
+      <h3>Fill and shadow on the subtitle</h3>
+      <ol>
+        <li>Select the subtitle box by its border.</li>
+        <li><span class="ui">Shape Fill ▾</span> <i class="n">1</i> › pick a colour.</li>
+        <li><span class="ui">Shape Effects ▾</span> <i class="n">2</i> › <span class="ui">Shadow</span> <i class="n">3</i> › any style under Outer.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="p4"></div>
+  </article>
+
+  <article class="step" id="pp-trans">
+    <div>
+      <h3>Transition</h3>
+      <ol>
+        <li>With slide 1 selected: <span class="ui">Transitions</span> › click any effect <i class="n">1</i> (Fade, Push, Prism…).</li>
+      </ol>
+      <div class="chk"><b>Check</b>A small star appears beside the slide in the left panel <i class="n">2</i>. That star is how you know a transition or animation is on.</div>
+    </div>
+    <div class="mock" data-m="p5"></div>
+  </article>
+
+  <p class="part">Slide 2 · Title and Content</p>
+  <article class="step" id="pp-s2">
+    <div>
+      <h3>New slide, then transform and colour the title</h3>
+      <ol>
+        <li><span class="ui">Home › New Slide ▾ › Title and Content</span>. Type the title, then select the title text.</li>
+        <li><span class="ui">Shape Format › Text Effects ▾</span> <i class="n">1</i> › <span class="ui">Transform</span> <i class="n">2</i> › pick a shape (sample: Deflate Top).</li>
+        <li><span class="ui">Text Fill ▾</span> <i class="n">3</i> › pick a colour.</li>
+      </ol>
+      <div class="chk"><b>Covering both readings</b>If the teacher meant capitals by "text transformation", also do <span class="ui">Home › Change Case (Aa) › UPPERCASE</span>. It takes three seconds.</div>
+    </div>
+    <div class="mock" data-m="p6"></div>
+  </article>
+
+  <article class="step" id="pp-smart">
+    <div>
+      <h3>Insert a SmartArt diagram</h3>
+      <ol>
+        <li>Click the SmartArt icon in the middle of the content box, or <span class="ui">Insert › SmartArt</span>.</li>
+        <li>Pick a category <i class="n">1</i> and a layout <i class="n">2</i>. The sample is Pyramid › Basic Pyramid. <span class="ui">OK</span> <i class="n">3</i>.</li>
+        <li>Type into each shape, or use the small arrow on the frame's left edge to open the Text Pane.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="p7"></div>
+  </article>
+
+  <article class="step" id="pp-add">
+    <div>
+      <h3>Add shapes to match the original</h3>
+      <ol>
+        <li>Count the shapes in the picture you were given. The sample has 4; Basic Pyramid starts with 3.</li>
+        <li>Click the last shape › <span class="ui">SmartArt Design</span> <i class="n">1</i> › <span class="ui">Add Shape ▾</span> <i class="n">2</i> › <span class="ui">Add Shape After</span> <i class="n">3</i>. Repeat until the counts match.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="p8"></div>
+  </article>
+
+  <article class="step" id="pp-grad">
+    <div>
+      <h3>Gradient fill behind the SmartArt</h3>
+      <ol>
+        <li>Right-click an empty spot inside the SmartArt frame, not on a shape › <span class="ui">Format Object…</span> <i class="n">1</i>.</li>
+        <li>In the pane: <span class="ui">Fill › Gradient fill</span> <i class="n">2</i> › <span class="ui">Preset gradients ▾</span> <i class="n">3</i> › pick one.</li>
+      </ol>
+      <div class="chk"><b>Note</b>Right-clicking a single shape fills only that shape. The task says the SmartArt's fill or background, so the whole frame is the safe choice.</div>
+    </div>
+    <div class="mock" data-m="p9"></div>
+  </article>
+
+  <article class="step" id="pp-bg2">
+    <div>
+      <h3>Format the slide background</h3>
+      <ol>
+        <li><span class="ui">Design › Format Background</span> <i class="n">1</i>, or right-click an empty part of the slide › Format Background.</li>
+        <li><span class="ui">Picture or texture fill</span> <i class="n">2</i> › <span class="ui">Texture ▾</span> <i class="n">3</i>. The sample uses Water droplets; a solid or gradient fill counts too.</li>
+      </ol>
+      <div class="trap"><b>Don't press Apply to All</b>It would copy this background onto slide 3, which needs its own solid colour.</div>
+    </div>
+    <div class="mock" data-m="p10"></div>
+  </article>
+
+  <article class="step" id="pp-anim">
+    <div>
+      <h3>Bounce, one by one</h3>
+      <ol>
+        <li>Click the SmartArt frame's border to select the whole graphic.</li>
+        <li><span class="ui">Animations › Bounce</span> <i class="n">1</i>. Not visible? Open the gallery's ▾ and look under Entrance.</li>
+        <li><span class="ui">Effect Options ▾</span> <i class="n">2</i> › <span class="ui">One by One</span> <i class="n">3</i>.</li>
+      </ol>
+      <div class="chk"><b>Check</b>Small numbers 1, 2, 3, 4 appear beside the shapes, and <span class="ui">Preview</span> drops them in one after another.</div>
+    </div>
+    <div class="mock" data-m="p11"></div>
+  </article>
+
+  <p class="part">Slide 3 · Blank</p>
+  <article class="step" id="pp-wa">
+    <div>
+      <h3>Blank slide and WordArt</h3>
+      <ol>
+        <li><span class="ui">Home › New Slide ▾ › Blank</span>.</li>
+        <li><span class="ui">Insert › WordArt ▾</span> <i class="n">1</i> › pick a style <i class="n">2</i> › type your text (sample: THANK YOU ☺).</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="p12"></div>
+  </article>
+
+  <article class="step" id="pp-wafmt">
+    <div>
+      <h3>Border, reflection and rotation</h3>
+      <ol>
+        <li>Select the WordArt box by its border.</li>
+        <li>Border: <span class="ui">Shape Format › Text Outline ▾</span> <i class="n">1</i> › colour and Weight. If the reference picture shows a frame around the box instead, use Shape Outline.</li>
+        <li>Reflection: <span class="ui">Text Effects ▾</span> <i class="n">2</i> › Reflection › e.g. Tight Reflection: Touching.</li>
+        <li>Rotation: <span class="ui">Rotate ▾</span> <i class="n">3</i> › <span class="ui">Flip Vertical</span> <i class="n">4</i> turns it upside-down like the sample. For any other angle, drag the round arrow above the box, or More Rotation Options to type degrees.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="p13"></div>
+  </article>
+
+  <article class="step" id="pp-bg3">
+    <div>
+      <h3>Solid background colour</h3>
+      <ol>
+        <li>Right-click an empty part of the slide › <span class="ui">Format Background</span>.</li>
+        <li><span class="ui">Solid fill</span> <i class="n">1</i> › <span class="ui">Color ▾</span> <i class="n">2</i> › pick a colour. Close the pane; don't press Apply to All.</li>
+      </ol>
+    </div>
+    <div class="mock" data-m="p14"></div>
+  </article>
+
+  <p class="part">Additional requirements</p>
+  <article class="step" id="pp-foot">
+    <div>
+      <h3>Footer: date, slide number, name and ID, not on the title slide</h3>
+      <ol>
+        <li><span class="ui">Insert › Header &amp; Footer</span> <i class="n">1</i>.</li>
+        <li>On the Slide tab tick <span class="ui">Date and time</span> <i class="n">2</i> (Update automatically is fine), <span class="ui">Slide number</span> <i class="n">3</i>, and <span class="ui">Footer</span> <i class="n">4</i>, then type your name and ID in its box.</li>
+        <li>Tick <span class="ui">Don't show on title slide</span> <i class="n">5</i> › <span class="ui">Apply to All</span> <i class="n">6</i>.</li>
+      </ol>
+      <div class="trap"><b>Apply vs Apply to All</b>Here you want Apply to All. Plain Apply puts the footer on the current slide only.</div>
+      <div class="chk"><b>Check</b>Slide 1 has no footer; slides 2 and 3 show the date, the number and your name.</div>
+    </div>
+    <div class="mock" data-m="p15"></div>
+  </article>
+
+  <article class="step" id="pp-notes">
+    <div>
+      <h3>Name and ID in the Notes of slide 3</h3>
+      <ol>
+        <li>Click slide 3 in the left panel.</li>
+        <li>Click <span class="ui">Notes</span> <i class="n">1</i> in the bar along the bottom of the window (or View › Notes).</li>
+        <li>Click <span class="ui">Click to add notes</span> <i class="n">2</i> and type your name and ID.</li>
+      </ol>
+      <div class="chk"><b>Then save</b><span class="ui">File › Save As</span>, keep the type as .pptx (and .xlsx for Excel), and upload that file.</div>
+    </div>
+    <div class="mock" data-m="p16"></div>
+  </article>
+</div></section>
+
+<section class="band" id="check" style="background:var(--panel)"><div class="wrap">
+  <h2>Before you submit</h2>
+  <p class="count" id="count"></p>
+  <div class="cols">
+    <div><h3>Excel</h3><ul class="cl" id="clx"></ul></div>
+    <div><h3>PowerPoint</h3><ul class="cl ppl" id="clp"></ul></div>
+  </div>
+  <p><button class="reset" id="reset" type="button">Untick everything</button></p>
+</div></section>
+
+<section class="band" id="traps"><div class="wrap">
+  <h2>Traps that cost marks</h2>
+  <ul class="traps">
+    <li><b>Typing numbers into formulas</b>Always click cells: <code>=B3*C3*D3</code>, never <code>=8*120*0.05</code>.</li>
+    <li><b>AutoSum grabbing the Total row</b>Max and Average must use rows 3 to 7 only. Check the dashed box before pressing Enter.</li>
+    <li><b>Total row inside the pie chart</b>Select A2:A7 and H2:H7, nothing below row 7.</li>
+    <li><b>Merging too wide</b>Merge &amp; Center A1:H1 only. Merging past H looks off-centre.</li>
+    <li><b>Hiding G too early</b>Write the Final Price formulas first; hide G last.</li>
+    <li><b>Footer on the title slide</b>Tick Don't show on title slide, then Apply to All.</li>
+    <li><b>Background on every slide</b>Format Background's Apply to All overwrites the other slides. Leave it alone.</li>
+    <li><b>Animation not one by one</b>Effect Options › One by One. You should see four numbers, not one.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="keys" style="padding-top:0"><div class="wrap">
+  <h2>Shortcuts worth knowing</h2>
+  <div class="scroll"><table class="k">
+    <thead><tr><th>Keys</th><th>App</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>Excel</td><td>Format Cells (Accounting, decimals, borders, fill)</td></tr>
+      <tr><td><kbd>Alt</kbd>+<kbd>=</kbd></td><td>Excel</td><td>AutoSum in the selected cell</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>`</kbd></td><td>Excel</td><td>Show every formula instead of results; press again to go back. Great final check.</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+click</td><td>Both</td><td>Add separate cells or objects to the selection</td></tr>
+      <tr><td><kbd>Shift</kbd>+click</td><td>Excel</td><td>Select everything between two cells</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd></td><td>Both</td><td>Undo the last action</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>M</kbd></td><td>PowerPoint</td><td>New slide</td></tr>
+      <tr><td><kbd>F5</kbd> / <kbd>Shift</kbd>+<kbd>F5</kbd></td><td>PowerPoint</td><td>Slide show from the start / from this slide; check transitions and animations</td></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Both</td><td>Save; do it often</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  The screens are drawn to match Excel and PowerPoint in Microsoft 365 for Windows, showing only the ribbon groups each step needs; button names are the real ones. In Office 2016 and 2019 the Shape Format tab is called Format (under Drawing Tools) and SmartArt Design is called Design (under SmartArt Tools). Sara Ahmed 202512345 is a sample name and ID.
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bd=n=>n?`<i class="bd">${n}</i>`:'';
+const n0=v=>Math.round(v).toLocaleString('en-US');
+const n2=v=>(Math.round(v*100)/100).toLocaleString('en-US');
+const pc=v=>Math.round(v*1000)/10+'%';
+
+/* ---------- the worksheet model ---------- */
+const P=[['Apples',8,120,.05],['Oranges',6,100,.08],['Bananas',4,150,.10],['Grapes',12,80,.07],['Mangoes',15,60,.06]];
+const HD=['Product Name','Unit Price','Quantity Sold','Discount %','Discount Amount','Total Sales','VAT %','Final Price'];
+const COLS='ABCDEFGH',TYP={B:'aed',C:'n',D:'pct',E:'aed',F:'aed',G:'pct',H:'aed'};
+const S={};
+S.A1={v:'Market Shop Sales Report',t:'txt',why:'The title, typed (pasted) text. Merged and centred across A1:H1.'};
+HD.forEach((h,i)=>S[COLS[i]+2]={v:h,t:'txt',why:'Column header, pasted from the task.'});
+P.forEach(([nm,p,q,d],i)=>{
+  const r=i+3,E=p*q*d,F=p*q-E,H=F*1.05;
+  S['A'+r]={v:nm,t:'txt',why:'Product name, pasted from the task.'};
+  S['B'+r]={v:p,t:'aed',why:`Unit Price, a typed value: ${p}. Formatted as Accounting, AED, 0 decimals.`};
+  S['C'+r]={v:q,t:'n',why:`Quantity Sold, a typed value: ${q}.`};
+  S['D'+r]={v:d,t:'pct',why:`Discount %, a typed value: ${pc(d)}.`};
+  S['E'+r]={v:E,t:'aed',f:`=B${r}*C${r}*D${r}`,why:`<b>Discount Amount</b> = Unit Price × Quantity Sold × Discount % → <span class="math">${p} × ${q} × ${pc(d)} = ${n2(E)}</span>`};
+  S['F'+r]={v:F,t:'aed',f:`=(B${r}*C${r})-E${r}`,why:`<b>Total Sales</b> = (Unit Price × Quantity Sold) − Discount Amount → <span class="math">(${p} × ${q}) − ${n2(E)} = ${n2(F)}</span>`};
+  S['G'+r]={v:.05,t:'pct',why:'VAT %, a typed value: 5%. This column is hidden at the end.'};
+  S['H'+r]={v:H,t:'aed',f:`=F${r}+(F${r}*G${r})`,why:`<b>Final Price</b> = Total Sales + (Total Sales × VAT %) → <span class="math">${n2(F)} + (${n2(F)} × 5%) = ${n2(H)}</span>${Math.round(H)!==H?`, shown as AED ${n0(H)} with 0 decimals`:''}`};
+});
+const FN={9:['SUM','Total','Sum'],10:['MAX','Maximum','Max'],11:['AVERAGE','Average','Average']};
+for(const r of [9,10,11]){
+  const [fn,lab,menu]=FN[r];
+  S['A'+r]={v:lab,t:'txt',why:'Row label, pasted from the task.'};
+  for(const c of 'BCDEFGH'){
+    const vals=[3,4,5,6,7].map(k=>S[c+k].v);
+    const v=fn==='SUM'?vals.reduce((a,b)=>a+b,0):fn==='MAX'?Math.max(...vals):vals.reduce((a,b)=>a+b,0)/5;
+    const show=TYP[c]==='pct'?pc(v):n2(v);
+    S[c+r]={v,t:TYP[c],f:`=${fn}(${c}3:${c}7)`,why:`<b>${lab}</b> of ${HD[COLS.indexOf(c)]}: AutoSum ▾ › ${menu}, range ${c}3:${c}7 only → <span class="math">${show}</span>`};
+  }
+}
+S.A12={v:'Lowest Final Price between Apples, Grapes, and Mangoes',t:'txt',why:'Row label, pasted from the task.'};
+S.B12={v:Math.min(S.H3.v,S.H6.v,S.H7.v),t:'aed',f:'=MIN(H3,H6,H7)',why:`<b>Lowest of three</b>: MIN of H3 (Apples ${n2(S.H3.v)}), H6 (Grapes ${n2(S.H6.v)}), H7 (Mangoes ${n2(S.H7.v)}) → <span class="math">${n2(Math.min(S.H3.v,S.H6.v,S.H7.v))}</span>, the Mangoes price`};
+
+/* stage at which each formula cell is filled in */
+const fStage=ref=>{const c=ref[0],r=+ref.slice(1);if(r>=3&&r<=7){if(c==='E')return r===3?6:7;return 8}if(r>=9&&r<=11)return 9;if(ref==='B12')return 10;return 0};
+function show(ref,st){
+  const c=S[ref];if(!c)return '';
+  if(c.f&&st<fStage(ref))return '???';
+  if(c.t==='txt')return esc(c.v);
+  if(c.t==='pct')return Math.round(c.v*100)+'%';
+  if(c.t==='aed'&&st>=5)return `<span class="aed"><span>AED</span><span>${n0(c.v)}</span></span>`;
+  return n0(c.v);
+}
+function rset(s){
+  const out=new Set();if(!s)return out;
+  for(const part of s.split(',')){
+    const [a,b]=part.split(':');const z=b||a;
+    const c0=COLS.indexOf(a[0]),c1=COLS.indexOf(z[0]),r0=+a.slice(1),r1=+z.slice(1);
+    for(let c=Math.min(c0,c1);c<=Math.max(c0,c1);c++)for(let r=Math.min(r0,r1);r<=Math.max(r0,r1);r++)out.add(COLS[c]+r);
+  }
+  return out;
+}
+function grid(o){
+  const st=o.st,hidG=st>=12,wideA=st>=11,cols=[...COLS].filter(c=>!(hidG&&c==='G'));
+  const [r0,r1]=o.rows||[1,12],sel=rset(o.sel),ants=rset(o.ants),refs=o.refs||{},hb=o.hb||{};
+  let h=`<table class="g${st>=1?' f1':''}${st>=4?' bdr':''}"><colgroup><col style="width:34px">${cols.map(c=>`<col style="width:${c==='A'?(wideA?318:118):86}px">`).join('')}</colgroup>`;
+  h+='<tr><th></th>'+cols.map(c=>`<th class="${o.colSel===c?'cs':''}${hidG&&c==='F'?' hr':''}">${c}${bd(hb[c])}</th>`).join('')+'</tr>';
+  for(let r=r0;r<=r1;r++){
+    h+=`<tr><th>${r}</th>`;
+    const edge=(c)=>[c==='A'?'eL':'',c==='H'?'eR':'',r===1?'eT':'',r===12?'eB':''].join(' ');
+    if(r===1&&st>=2){
+      const cl=['tt in eL eR eT',sel.has('A1')?'sel':'',o.ac==='A1'?'ac':''].join(' ');
+      h+=`<td colspan="${cols.length}" class="${cl}"${o.live?' data-ref="A1" tabindex="0"':''}>${show('A1',st)}</td>`;
+    }else for(const c of cols){
+      const ref=c+r,cell=S[ref],cl=['in',edge(c)];
+      if(r===2)cl.push('h2',st>=3?'hd':'');
+      if(r===1&&c==='A')cl.push('ov');
+      let v=show(ref,st);
+      if(st<1&&cell&&cell.t!=='txt'&&v!=='???')cl.push('r');
+      if(sel.has(ref))cl.push('sel');
+      if(ants.has(ref))cl.push('ants');
+      if(o.ac===ref)cl.push('ac');
+      if(refs[ref])cl.push('r'+refs[ref]);
+      if(o.fh===ref)cl.push('fh');
+      if(v==='???')v='<span class="q">???</span>';
+      const live=o.live&&cell?` data-ref="${ref}" tabindex="0"`:'';
+      h+=`<td class="${cl.join(' ').trim()}"${live}>${v}</td>`;
+    }
+    h+='</tr>';
+  }
+  return h+'</table>';
+}
+
+/* ---------- shared mock pieces ---------- */
+function rib(def,show,hl={},lab={}){
+  return '<div class="rib">'+def.filter(g=>show.includes(g.n)).map(g=>`<div class="grp"><div class="bs">${g.b.map(([k,l])=>`<span class="b${hl[k]?' hi':''}">${esc(lab[k]||l)}${bd(hl[k])}</span>`).join('')}</div><div class="gl">${esc(g.n)}</div></div>`).join('')+'</div>';
+}
+const tabs=(list,on,cx,cb)=>'<div class="tabs">'+list.map(t=>`<span class="${t===on?'on':''}">${esc(t)}</span>`).join('')+(cx?`<span class="cx on${cb?' x':''}">${esc(cx)}${bd(cb)}</span>`:'')+'</div>';
+function pop(p){
+  const items=p.items.map(it=>{
+    if(it[0]==='#')return `<div class="ph">${esc(it.slice(1))}</div>`;
+    const m=/^!(\d)\s*(.*)$/.exec(it);
+    return m?`<div class="x">${esc(m[2])}${bd(m[1])}</div>`:`<div>${esc(it)}</div>`;
+  }).join('');
+  return `<div class="pop" style="left:clamp(4px,${p.x||'8px'},calc(100% - 214px));${p.top?'top:'+p.top:''}">${p.html||''}${items}</div>`;
+}
+const dlg=(t,h)=>`<div class="dim"><div class="dlg"><h5>${esc(t)}</h5>${h}</div></div>`;
+const rad=(l,on,b)=>`<div class="op${b?' x':''}"><i class="rd${on?' on':''}"></i>${esc(l)}${bd(b)}</div>`;
+const cbx=(l,on,b)=>`<div class="op${b?' x':''}"><i class="cb${on?' on':''}"></i>${esc(l)}${bd(b)}</div>`;
+const fld=(v,b,cls='')=>`<span class="fld${b?' x':''} ${cls}">${v}${bd(b)}</span>`;
+const lst=(items)=>'<div class="lst">'+items.map(it=>{const m=/^!(\d)\s*(.*)$/.exec(it);return m?`<span class="on x">${esc(m[2])}${bd(m[1])}</span>`:`<span>${esc(it)}</span>`}).join('')+'</div>';
+const btnrow=(list)=>'<div class="dbtn">'+list.map(it=>{const m=/^!(\d)\s*(.*)$/.exec(it);return m?`<span class="bt x">${esc(m[2])}${bd(m[1])}</span>`:`<span class="bt">${esc(it)}</span>`}).join('')+'</div>';
+
+/* ---------- Excel ---------- */
+const XT=['File','Home','Insert','Page Layout','Formulas','Data','Review','View'];
+const XH=[
+ {n:'Clipboard',b:[['paste','Paste ▾'],['cut','Cut'],['copy','Copy']]},
+ {n:'Font',b:[['font','Calibri ▾'],['size','11 ▾'],['bold','B'],['ital','I'],['und','U ▾'],['bord','Borders ▾'],['fill','Fill Color ▾'],['fcol','Font Color ▾']]},
+ {n:'Alignment',b:[['wrap','Wrap Text'],['left','Align Left'],['center','Center'],['right','Align Right'],['merge','Merge & Center ▾']]},
+ {n:'Number',b:[['nf','General ▾'],['acct','Accounting ▾'],['pct','%'],['comma',','],['nl','↘']]},
+ {n:'Cells',b:[['ins','Insert ▾'],['del','Delete ▾'],['fmt','Format ▾']]},
+ {n:'Editing',b:[['sum','Σ AutoSum'],['sumd','▾'],['fillb','Fill ▾'],['clear','Clear ▾'],['sort','Sort & Filter ▾']]}];
+const XI=[{n:'Tables',b:[['pt','PivotTable'],['tbl','Table']]},{n:'Illustrations',b:[['pic','Pictures ▾'],['shp','Shapes ▾']]},{n:'Charts',b:[['rec','Recommended Charts'],['col','Column ▾'],['line','Line ▾'],['pie','◔ Pie ▾'],['bar','Bar ▾'],['sc','Scatter ▾']]}];
+const TNR={font:'Times New Roman ▾'};
+function xl(o){
+  const ac=o.ac,cell=S[ac];
+  const fx=o.fx!=null?o.fx:(cell?(cell.f&&o.st>=fStage(ac)?cell.f:(cell.t==='pct'?Math.round(cell.v*100)+'%':String(cell.v))):'');
+  const sheet=o.st>=11?'Market Sales':'Sheet1';
+  return `<div class="win"><div class="tb">Book1 · Excel</div>${tabs(XT,o.tab||'Home')}${o.rib||''}
+  <div class="fxb"><span class="nb" data-nb>${esc(o.nb||ac||'A1')}</span><span class="fxl">fx</span><span class="fxv" data-fx>${esc(fx)}</span></div>
+  <div class="body"${o.minh?` style="min-height:${o.minh}px"`:''}>${grid(o)}${o.chart?`<div class="chart">${pie3d()}</div>`:''}${o.pop?pop(o.pop):''}${o.dlg||''}</div>
+  <div class="sb"><span>◂ ▸</span><span class="st${o.sheetEd?' ed':''}">${o.sheetEd?'Market Sales':sheet}${bd(o.sheetEd)}</span><span>⊕</span></div></div>`;
+}
+function pie3d(){
+  const v=[3,4,5,6,7].map(r=>S['H'+r].v),tot=v.reduce((a,b)=>a+b,0);
+  const C=['#4472c4','#ed7d31','#a5a5a5','#ffc000','#5b9bd5'],D=['#2f528f','#ae5a21','#7b7b7b','#bf9000','#41719c'];
+  const cx=210,cy=108,rx=128,ry=62,dep=22;let a=-Math.PI/2;
+  const arcs=v.map(x=>{const a0=a;a+=x/tot*2*Math.PI;return [a0,a]});
+  const sl=(a0,a1,dy)=>`M${cx} ${cy+dy}L${(cx+rx*Math.cos(a0)).toFixed(1)} ${(cy+dy+ry*Math.sin(a0)).toFixed(1)}A${rx} ${ry} 0 ${a1-a0>Math.PI?1:0} 1 ${(cx+rx*Math.cos(a1)).toFixed(1)} ${(cy+dy+ry*Math.sin(a1)).toFixed(1)}Z`;
+  let s='';
+  for(let dy=dep;dy>0;dy-=2)arcs.forEach((ar,i)=>{s+=`<path d="${sl(ar[0],ar[1],dy)}" fill="${D[i]}"/>`});
+  arcs.forEach((ar,i)=>{s+=`<path d="${sl(ar[0],ar[1],0)}" fill="${C[i]}" stroke="#fff" stroke-width=".8"/>`});
+  const leg=P.map((p,i)=>`<rect x="${52+i*66}" y="214" width="9" height="9" fill="${C[i]}"/><text x="${65+i*66}" y="222.5" font-size="12" fill="#555">${p[0]}</text>`).join('');
+  return `<svg viewBox="0 0 420 236" role="img" aria-label="3-D pie chart of Final Price by product"><rect width="420" height="236" fill="#fff"/><text x="210" y="24" text-anchor="middle" font-size="15" fill="#595959" font-family="Inter,Arial">Final Price</text>${s}<g font-family="Inter,Arial">${leg}</g></svg>`;
+}
+
+/* ---------- PowerPoint ---------- */
+const PT=['File','Home','Insert','Draw','Design','Transitions','Animations','Slide Show','Review','View'];
+const PH=[{n:'Clipboard',b:[['paste','Paste ▾']]},{n:'Slides',b:[['new','New Slide ▾'],['layout','Layout ▾'],['reset','Reset'],['sec','Section ▾']]},{n:'Font',b:[['font','Calibri ▾'],['size','44 ▾'],['bold','B'],['ital','I'],['und','U'],['case','Aa ▾'],['fcol','A ▾']]}];
+const PI=[{n:'Slides',b:[['new','New Slide ▾']]},{n:'Illustrations',b:[['shp','Shapes ▾'],['icons','Icons'],['smart','SmartArt'],['chart','Chart']]},{n:'Text',b:[['tb','Text Box'],['hf','Header & Footer'],['wa','WordArt ▾'],['dt','Date & Time'],['sn','Slide Number']]}];
+const PD=[{n:'Themes',b:[['t0','Office Theme'],['t1','Facet'],['t2','Integral'],['t3','Ion'],['t4','Retrospect'],['t5','Wisp'],['tm','▾']]},{n:'Variants',b:[['v1','Variant 1'],['v2','Variant 2'],['v3','Variant 3'],['v4','Variant 4'],['vm','▾']]},{n:'Customize',b:[['ss','Slide Size ▾'],['fb','Format Background']]}];
+const PSF=[{n:'Insert Shapes',b:[['shp','Shapes ▾'],['edit','Edit Shape ▾'],['tb','Text Box']]},{n:'Shape Styles',b:[['sty','Styles ▾'],['sfill','Shape Fill ▾'],['sout','Shape Outline ▾'],['seff','Shape Effects ▾']]},{n:'WordArt Styles',b:[['wst','Quick Styles ▾'],['tfill','Text Fill ▾'],['tout','Text Outline ▾'],['teff','Text Effects ▾']]},{n:'Arrange',b:[['fwd','Bring Forward ▾'],['bck','Send Backward ▾'],['align','Align ▾'],['rot','Rotate ▾']]}];
+const PTR=[{n:'Preview',b:[['pv','Preview']]},{n:'Transition to This Slide',b:[['none','None'],['morph','Morph'],['fade','Fade'],['push','Push'],['wipe','Wipe'],['split','Split'],['prism','Prism'],['more','▾']]},{n:'Effects',b:[['eo','Effect Options ▾']]},{n:'Timing',b:[['dur','Duration: 01.60'],['all','Apply To All']]}];
+const PA=[{n:'Preview',b:[['pv','Preview']]},{n:'Animation',b:[['none','None'],['appear','Appear'],['fade','Fade'],['fly','Fly In'],['float','Float In'],['split','Split'],['wipe','Wipe'],['zoom','Zoom'],['bounce','Bounce'],['more','▾']]},{n:'Effects',b:[['eo','Effect Options ▾']]},{n:'Advanced Animation',b:[['add','Add Animation ▾'],['pane','Animation Pane']]}];
+const PSD=[{n:'Create Graphic',b:[['add','Add Shape ▾'],['bul','Add Bullet'],['tp','Text Pane'],['pro','Promote'],['dem','Demote']]},{n:'Layouts',b:[['lay','Layouts ▾']]},{n:'SmartArt Styles',b:[['cc','Change Colors ▾'],['sty','Styles ▾']]},{n:'Reset',b:[['rg','Reset Graphic']]}];
+const PV=[{n:'Presentation Views',b:[['nor','Normal'],['out','Outline View'],['sor','Slide Sorter'],['np','Notes Page']]},{n:'Show',b:[['rul','Ruler'],['grid','Gridlines'],['notes','Notes']]}];
+let U=0;
+const NAME='Sara Ahmed 202512345';
+function slide(n,st,foot){
+  const u='s'+(U++);
+  const wisp=`<defs><radialGradient id="${u}g" cx=".32" cy=".22" r=".95"><stop offset="0" stop-color="#fbfcfc"/><stop offset="1" stop-color="#d6dddd"/></radialGradient><pattern id="${u}d" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#a6d9e5"/><circle cx="4" cy="4" r="2.6" fill="#eaf8fb" opacity=".75"/><circle cx="11" cy="10" r="1.7" fill="#eaf8fb" opacity=".6"/><circle cx="9" cy="3" r=".9" fill="#fff" opacity=".7"/></pattern><linearGradient id="${u}r" x1="0" x2="1"><stop offset="0" stop-color="#ff1f1f"/><stop offset=".28" stop-color="#ffee00"/><stop offset=".5" stop-color="#16c060"/><stop offset=".72" stop-color="#0aaef0"/><stop offset="1" stop-color="#7030a0"/></linearGradient></defs>`;
+  const curves=(c1,c2)=>`<g fill="none" stroke-linecap="round"><path d="M3 180C11 120 14 70 34 18" stroke="${c1}" stroke-width="1.3"/><path d="M7 180C15 132 28 92 64 52" stroke="${c2}" stroke-width=".8"/><path d="M13 180C20 140 42 104 84 76" stroke="${c1}" stroke-width=".9"/><path d="M1 152C20 122 40 100 76 34" stroke="${c2}" stroke-width=".6"/></g><rect width="4" height="180" fill="#2f5470"/>`;
+  const ph=(x,y,w,h,t,fs)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#9a9a9a" stroke-dasharray="3 2" stroke-width=".7"/><text x="${x+w/2}" y="${y+h/2+fs/3}" text-anchor="middle" font-size="${fs}" fill="#8a8a8a">${t}</text>`;
+  let g='';
+  const office=n===1&&st<2;
+  if(office)g+=`<rect width="320" height="180" fill="#fff"/>`;
+  else if(n===2&&st>=5)g+=`<rect width="320" height="180" fill="url(#${u}d)"/>`;
+  else if(n===3&&st>=3)g+=`<rect width="320" height="180" fill="#ffe600"/>`;
+  else g+=`<rect width="320" height="180" fill="url(#${u}g)"/>`;
+  if(!office)g+=n===3&&st>=3?curves('#b8a800','#2f5470'):curves('#2f5470','#9fb0b8');
+  if(n===1){
+    if(st===0)g+=ph(40,48,240,40,'Click to add title',14)+ph(70,98,180,24,'Click to add subtitle',8);
+    else if(st===1)g+=`<text x="160" y="80" text-anchor="middle" font-size="26" fill="#222">Computer Skills</text><text x="160" y="106" text-anchor="middle" font-size="11" fill="#555">Section 66</text>`;
+    else{
+      g+=`<path d="M0 88H30L37 98L30 108H0Z" fill="#29a8e0"/>`;
+      if(st>=3)g+=`<path d="M50 74H204L214 84V108H60L50 98Z" fill="none" stroke="#00b050" stroke-width="2.6" stroke-dasharray="9 5"/>`;
+      g+=`<text x="62" y="100" font-size="23" fill="#262626">Computer Skills</text>`;
+      if(st>=4)g+=`<rect x="64" y="116" width="66" height="16" fill="#000" opacity=".25" transform="translate(2.5 2.5)"/><rect x="62" y="114" width="66" height="16" fill="#b7e1c4"/>`;
+      g+=`<text x="${st>=4?68:62}" y="125.5" font-size="8.5" fill="#333">Section 66</text>`;
+    }
+  }
+  if(n===2){
+    if(st===0)g+=ph(56,16,240,30,'Click to add title',12)+ph(56,54,240,110,'Click to add text',9);
+    else g+=`<path id="${u}p" d="M60 40Q176 49 292 40" fill="none"/><text font-size="15" font-weight="700" fill="#7030a0"><textPath href="#${u}p" startOffset="50%" text-anchor="middle">This is My First Presentation</textPath></text>`;
+    if(st>=2){
+      if(st>=4)g+=`<rect x="58" y="54" width="236" height="112" fill="url(#${u}r)"/>`;
+      const lv=st>=3?4:3,labs=['Word','Excel','PowerPoint','Exam'],cols=['#2e75b6','#20b8cc','#43b794','#3c8a54'],top=56,hgt=108,ax=176,hw=118;
+      for(let i=0;i<lv;i++){
+        const y0=top+i*hgt/lv,y1=y0+hgt/lv,w0=(y0-top)/hgt*hw,w1=(y1-top)/hgt*hw;
+        g+=`<path d="M${ax-w0} ${y0}H${ax+w0}L${ax+w1} ${y1}H${ax-w1}Z" fill="${cols[i]}" stroke="#fff" stroke-width="1"/>`;
+        g+=`<text x="${ax}" y="${(y0+y1)/2+(i?4:6)}" text-anchor="middle" font-size="${i?11:8}" fill="#fff" font-weight="600">${labs[i]}</text>`;
+        if(st>=6)g+=`<rect x="${ax-w1+(i?2:-22)}" y="${(y0+y1)/2-5}" width="10" height="10" fill="#fff" stroke="#777" stroke-width=".6"/><text x="${ax-w1+(i?7:-17)}" y="${(y0+y1)/2+2.6}" text-anchor="middle" font-size="7.5" fill="#333">${i+1}</text>`;
+      }
+    }
+  }
+  if(n===3&&st>=1){
+    const t=`<text x="160" y="98" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" stroke="#ed7d31" stroke-width="${st>=2?1.4:.6}" paint-order="stroke" font-family="Arial,sans-serif">THANK YOU ☺</text>`;
+    const refl=st>=2?`<g transform="translate(0 203) scale(1 -1)" opacity=".28">${t}</g>`:'';
+    g+=st>=2?`<g transform="rotate(180 160 96)">${refl}${t}</g>`:t;
+  }
+  if(foot&&n>1)g+=`<text x="58" y="173" font-size="6.5" fill="#555">12/9/2026</text><text x="176" y="173" text-anchor="middle" font-size="6.5" fill="#555">${NAME}</text><text x="300" y="173" text-anchor="end" font-size="6.5" fill="#555">${n}</text>`;
+  return `<svg viewBox="0 0 320 180" font-family="Inter,Arial,sans-serif" role="img" aria-label="Slide ${n}">${wisp}${g}</svg>`;
+}
+function pp(o){
+  const [cur,cst]=o.s,th=o.th||[[cur,cst]],star=(n,s)=>(n===1&&s>=5)||(n===2&&s>=6);
+  const thumbs=th.map(([n,s])=>`<div class="tn${n===cur?' on':''}"><i>${n}</i>${star(n,s)?`<i class="star">★${n===1?bd(o.starB):''}</i>`:''}${slide(n,s,o.f)}</div>`).join('');
+  const notes=o.notes===undefined?'':`<div class="nt${o.notesB?' x':''}">${o.notes?esc(o.notes):'<span class="ph">Click to add notes</span>'}${bd(o.notesB)}</div>`;
+  return `<div class="win ppw"><div class="tb">Presentation1 · PowerPoint</div>${tabs(PT,o.tab,o.cx,o.cxB)}${o.rib||''}
+  <div class="ppb"${o.minh?` style="min-height:${o.minh}px"`:''}><div class="ths">${thumbs}</div><div class="cv"><div class="sl">${slide(cur,cst,o.f)}${o.pop?pop(o.pop):''}</div>${notes}</div>${o.pane?`<div class="pane">${o.pane}</div>`:''}${o.dlg||''}</div>
+  <div class="sbp"><span>Slide ${cur} of ${th.length}</span><span><span class="${o.nbB?'x':''}" style="padding:0 4px">Notes${bd(o.nbB)}</span> &nbsp; Comments &nbsp; 70%</span></div></div>`;
+}
+
+/* ---------- every step's screen ---------- */
+const fmtCells=dlg('Format Cells',`<div class="dt"><span class="on">Number</span><span>Alignment</span><span>Font</span><span>Border</span><span>Fill</span></div><div class="dbody"><div class="fc"><div><div class="lbl">Category:</div>${lst(['General','Number','Currency','!2 Accounting','Date','Time','Percentage','Fraction','Text','Custom'])}</div><div style="display:grid;gap:10px;align-content:start"><div><div class="lbl">Sample</div>${fld('<span class="aed" style="min-width:110px"><span>AED</span><span>8</span></span>')}</div><div class="rowx">Decimal places: ${fld('0 ⇕',3)}</div><div class="rowx">Symbol: ${fld('AED ▾',4)}</div></div></div></div>${btnrow(['OK','Cancel'])}`);
+const hfDlg=dlg('Header and Footer',`<div class="dt"><span class="on">Slide</span><span>Notes and Handouts</span></div><div class="dbody"><div class="lbl">Include on slide</div>${cbx('Date and time',1,2)}<div class="ind" style="display:grid;gap:5px">${rad('Update automatically',1)}${fld('12/9/2026 ▾')}${rad('Fixed',0)}</div>${cbx('Slide number',1,3)}${cbx('Footer',1,4)}<div class="ind">${fld(NAME)}</div>${cbx("Don't show on title slide",1,5)}</div>${btnrow(['Apply','!6 Apply to All','Cancel'])}`);
+const saDlg=dlg('Choose a SmartArt Graphic',`<div class="dbody"><div class="fc" style="grid-template-columns:120px minmax(0,1fr)">${lst(['All','List','Process','Cycle','Hierarchy','Relationship','Matrix','!1 Pyramid','Picture'])}<div class="tiles" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start">${['Basic Pyramid','Inverted Pyramid','Pyramid List','Segmented Pyramid'].map((t,i)=>`<span class="${i?'':'x'}" style="height:auto;font:500 12.5px Inter,sans-serif;padding:8px 4px;text-align:center"><svg viewBox="0 0 40 28" width="40"><path d="${i===1?'M4 2H36L20 26Z':'M20 2L36 26H4Z'}" fill="#2e75b6"/></svg>${t}${i?'':bd(2)}</span>`).join('')}</div></div></div>${btnrow(['!3 OK','Cancel'])}`);
+const bgPane=(solid)=>`<h6>Format Background</h6><div class="lbl">Fill</div>${rad('Solid fill',solid,solid?1:0)}${rad('Gradient fill',0)}${rad('Picture or texture fill',!solid,solid?0:2)}${rad('Pattern fill',0)}${cbx('Hide background graphics',0)}${solid?`<div class="rowx">Color ${fld('<i class="sw" style="background:#ffe600"></i> ▾',2)}</div>`:`<div class="rowx">Texture ${fld('<i class="sw" style="background:#a6d9e5"></i> ▾',3)}</div><div style="color:#666">Water droplets</div>`}<div class="dbtn" style="padding:6px 0 0;justify-content:flex-start;border:0"><span class="bt">Apply to All</span><span class="bt">Reset Background</span></div>`;
+const M={
+ e1:()=>xl({st:0,rows:[1,12],ac:'A1',rib:rib(XH,['Clipboard','Font'],{paste:1}),pop:{x:'6px',items:['#Paste Options','Keep Source Formatting','!2 Match Destination Formatting']}}),
+ e2:()=>xl({st:1,rows:[1,7],ac:'A1',sel:'A1:H12',rib:rib(XH,['Font','Alignment'],{font:1,center:2},TNR)}),
+ e3:()=>xl({st:2,rows:[1,4],ac:'A1',sel:'A1',rib:rib(XH,['Font','Alignment'],{merge:1,fill:2,bold:3,size:4},{font:'Times New Roman ▾',size:'20 ▾'})}),
+ e4:()=>xl({st:3,rows:[1,5],ac:'A2',sel:'A2:H2',rib:rib(XH,['Font','Alignment'],{fill:1,bold:2,center:3,wrap:4},TNR)}),
+ e5:()=>xl({st:4,rows:[1,12],ac:'A1',sel:'A1:H12',rib:rib(XH,['Font','Alignment'],{bord:1},TNR),pop:{x:'190px',items:['Bottom Border','Top Border','Left Border','Right Border','No Border','!2 All Borders','Outside Borders','!3 Thick Outside Borders','Bottom Double Border']}}),
+ e6:()=>xl({st:5,rows:[1,7],ac:'B3',sel:'B3:B7,H3:H7',minh:370,rib:rib(XH,['Font','Number'],{nl:1},TNR),dlg:fmtCells}),
+ e7:()=>xl({st:6,rows:[1,7],ac:'E3',refs:{B3:'b',C3:'r',D3:'p'}}),
+ e8:()=>xl({st:7,rows:[1,7],ac:'E4',sel:'E3:E7',fh:'E7'}),
+ e9:()=>xl({st:8,rows:[1,7],ac:'H3',sel:'H3:H7',fh:'H7',refs:{F3:'b',G3:'r'}}),
+ e10:()=>xl({st:9,rows:[1,11],ac:'B10',fx:'=MAX(B3:B7)',ants:'B3:B7',rib:rib(XH,['Number','Editing'],{sum:1,sumd:2},TNR),pop:{x:'calc(100% - 214px)',items:['Sum','Average','Count Numbers','!3 Max','Min','More Functions…']}}),
+ e11:()=>xl({st:10,rows:[1,12],ac:'B12',refs:{H3:'b',H6:'r',H7:'p'}}),
+ e12:()=>xl({st:11,rows:[1,12],ac:'A12',sheetEd:1,hb:{A:2},rib:rib(XH,['Cells','Editing'],{fmt:3},TNR),pop:{x:'calc(100% - 214px)',items:['#Cell Size','Row Height…','AutoFit Row Height','Column Width…','!3 AutoFit Column Width','#Visibility','Hide & Unhide ▸','#Organize Sheets','Rename Sheet','Tab Color ▸']}}),
+ e13:()=>xl({st:11,rows:[1,12],ac:'G1',sel:'G1:G12',colSel:'G',hb:{G:1},pop:{x:'calc(100% - 214px)',top:'30px',items:['Cut','Copy','Paste Options','Insert','Delete','Clear Contents','Format Cells…','Column Width…','!2 Hide','Unhide']}}),
+ e14:()=>xl({st:12,rows:[1,7],ac:'H2',sel:'A2:A7,H2:H7',tab:'Insert',minh:250,rib:rib(XI,['Tables','Charts'],{pie:1}),pop:{x:'calc(100% - 214px)',items:['#2-D Pie','Pie','Pie of Pie','Bar of Pie','#3-D Pie','!2 3-D Pie','#Doughnut','Doughnut']}}),
+ p1:()=>pp({tab:'Home',s:[1,1],rib:rib(PH,['Slides','Font'],{layout:1}),pop:{x:'4px',items:['!2 Title Slide','Title and Content','Section Header','Two Content','Comparison','Title Only','Blank']}}),
+ p2:()=>pp({tab:'Design',s:[1,2],rib:rib(PD,['Themes','Variants'],{t5:1,v2:2})}),
+ p3:()=>pp({cx:'Shape Format',s:[1,3],rib:rib(PSF,['Insert Shapes','Shape Styles'],{edit:1,sout:2}),pop:{x:'40%',items:['#Theme Colors','No Outline','More Outline Colors…','!3 Weight ▸','Sketched ▸','Dashes ▸']}}),
+ p4:()=>pp({cx:'Shape Format',s:[1,4],rib:rib(PSF,['Shape Styles','WordArt Styles'],{sfill:1,seff:2}),pop:{x:'40%',items:['Preset ▸','!3 Shadow ▸','Reflection ▸','Glow ▸','Soft Edges ▸','Bevel ▸','3-D Rotation ▸']}}),
+ p5:()=>pp({tab:'Transitions',s:[1,5],starB:2,rib:rib(PTR,['Preview','Transition to This Slide','Timing'],{prism:1})}),
+ p6:()=>pp({cx:'Shape Format',s:[2,1],th:[[1,5],[2,1]],rib:rib(PSF,['WordArt Styles','Arrange'],{teff:1,tfill:3}),pop:{x:'40%',items:['Shadow ▸','Reflection ▸','Glow ▸','Bevel ▸','3-D Rotation ▸','!2 Transform ▸']}}),
+ p7:()=>pp({tab:'Insert',s:[2,1],th:[[1,5],[2,1]],minh:330,rib:rib(PI,['Illustrations','Text'],{smart:''}),dlg:saDlg}),
+ p8:()=>pp({cxB:1,cx:'SmartArt Design',s:[2,3],th:[[1,5],[2,3]],rib:rib(PSD,['Create Graphic','Layouts','SmartArt Styles'],{add:2}),pop:{x:'8px',items:['!3 Add Shape After','Add Shape Before','Add Shape Above','Add Shape Below']}}),
+ p9:()=>pp({cx:'SmartArt Design',s:[2,4],th:[[1,5],[2,4]],pop:{x:'40%',top:'30%',items:['Cut','Copy','Paste Options','Change Layout…','Change Colors…','Reset Graphic','!1 Format Object…']},pane:`<h6>Format Shape</h6><div class="lbl">Fill</div>${rad('No fill',0)}${rad('Solid fill',0)}${rad('Gradient fill',1,2)}${rad('Picture or texture fill',0)}${rad('Pattern fill',0)}<div class="rowx">Preset gradients ${fld(`<i class="sw" style="background:linear-gradient(90deg,#ff1f1f,#ffee00,#16c060,#0aaef0,#7030a0)"></i> ▾`,3)}</div><div class="rowx">Type ${fld('Linear ▾')}</div>`}),
+ p10:()=>pp({tab:'Design',s:[2,5],th:[[1,5],[2,5]],rib:rib(PD,['Variants','Customize'],{fb:1}),pane:bgPane(0)}),
+ p11:()=>pp({tab:'Animations',s:[2,6],th:[[1,5],[2,6]],rib:rib(PA,['Animation','Effects'],{bounce:1,eo:2}),pop:{x:'calc(100% - 214px)',items:['#Sequence','As One Object','All at Once','!3 One by One']}}),
+ p12:()=>pp({tab:'Insert',s:[3,1],th:[[1,5],[2,6],[3,1]],rib:rib(PI,['Text'],{wa:1}),pop:{x:'calc(100% - 214px)',html:`<div class="tiles">${['#262626','#4472c4','#ed7d31','#a5a5a5','#ffc000','#fff','#5b9bd5','#70ad47','#262626','#c00000'].map((c,i)=>`<span class="${i===5?'x':''}" style="color:${c};${i===5?'-webkit-text-stroke:1px #ed7d31;':''}">A${i===5?bd(2):''}</span>`).join('')}</div>`,items:[]}}),
+ p13:()=>pp({cx:'Shape Format',s:[3,2],th:[[1,5],[2,6],[3,2]],rib:rib(PSF,['WordArt Styles','Arrange'],{tout:1,teff:2,rot:3}),pop:{x:'calc(100% - 214px)',items:['Rotate Right 90°','Rotate Left 90°','!4 Flip Vertical','Flip Horizontal','More Rotation Options…']}}),
+ p14:()=>pp({tab:'Design',s:[3,3],th:[[1,5],[2,6],[3,3]],pane:bgPane(1)}),
+ p15:()=>pp({tab:'Insert',s:[2,6],th:[[1,5],[2,6],[3,3]],f:1,minh:360,rib:rib(PI,['Text'],{hf:1}),dlg:hfDlg}),
+ p16:()=>pp({tab:'View',s:[3,3],th:[[1,5],[2,6],[3,3]],f:1,notes:NAME,notesB:2,nbB:1,rib:rib(PV,['Presentation Views','Show'],{})})
+};
+for(const el of document.querySelectorAll('[data-m]')){try{el.innerHTML=M[el.dataset.m]()}catch(e){el.textContent=''}}
+const toEnd=()=>{for(const t of document.querySelectorAll('.tabs')){if(t.querySelector('.cx'))t.scrollLeft=t.scrollWidth}};toEnd();
+const tro=new ResizeObserver(toEnd);tro.observe(document.body);
+
+/* ---------- hero: the finished, clickable sheet ---------- */
+const hero=document.getElementById('hero'),why=document.getElementById('why');
+hero.innerHTML=xl({st:13,rows:[1,12],ac:'E3',live:1,chart:1});
+const pick=td=>{
+  const ref=td.dataset.ref,c=S[ref];if(!c)return;
+  hero.querySelectorAll('td.ac').forEach(x=>x.classList.remove('ac'));td.classList.add('ac');
+  hero.querySelector('[data-nb]').textContent=ref;
+  hero.querySelector('[data-fx]').textContent=c.f||(c.t==='pct'?Math.round(c.v*100)+'%':String(c.v));
+  why.innerHTML=`<b>${ref}</b> · ${c.why}`;
+  why.classList.add('flash');setTimeout(()=>why.classList.remove('flash'),250);
+};
+hero.addEventListener('click',e=>{const td=e.target.closest('td[data-ref]');if(td)pick(td)});
+hero.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const td=e.target.closest('td[data-ref]');if(td){e.preventDefault();pick(td)}}});
+const first=hero.querySelector('td[data-ref="E3"]');if(first)pick(first);
+
+/* ---------- checklist ---------- */
+const CX=['Data pasted starting at A1','Times New Roman and centred for all data','Title merged across A1:H1, with fill, bold and a bigger size','Row 2 headers with fill, bold, centred','Borders around the entire table','Unit Price and Final Price in Accounting (AED), 0 decimals','Discount Amount, Total Sales, Final Price use cell references','Total, Maximum, Average cover rows 3 to 7 only','B12 is =MIN(H3,H6,H7) and shows 888','Sheet renamed Market Sales','Column A AutoFit','Column G (VAT %) hidden','Pie chart of names and Final Price, placed below or beside the table'];
+const CP=['Slide 1: Title Slide layout, title and section typed','New theme and a different colour variant','Title: shape changed, outline colour and weight set','Subtitle: fill and shadow','Transition on slide 1','Slide 2: Title and Content, title transformed and coloured','SmartArt with the right number of shapes','Gradient fill on the SmartArt','Slide 2 background formatted','Bounce animation, One by One','Slide 3: Blank layout with WordArt','WordArt border, reflection and rotation','Slide 3 solid background colour','Footer: date, slide number, name and ID, not on slide 1','Name and ID in the Notes of slide 3','Saved as .xlsx and .pptx, then uploaded'];
+const KEY='xlpp-checklist-v1';let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+const draw=(id,list,p)=>{document.getElementById(id).innerHTML=list.map((t,i)=>`<li><label><input type="checkbox" id="${p}${i}"${done[p+i]?' checked':''}><span>${esc(t)}</span></label></li>`).join('')};
+const count=()=>{const n=Object.values(done).filter(Boolean).length,tot=CX.length+CP.length;document.getElementById('count').textContent=`${n} of ${tot} done`};
+draw('clx',CX,'x');draw('clp',CP,'p');count();
+document.getElementById('check').addEventListener('change',e=>{if(e.target.type!=='checkbox')return;done[e.target.id]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(err){}count()});
+document.getElementById('reset').addEventListener('click',()=>{done={};try{localStorage.removeItem(KEY)}catch(err){}draw('clx',CX,'x');draw('clp',CP,'p');count()});
+}
+</script>
+</body>
+</html>
